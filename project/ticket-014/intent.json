@@ -1,0 +1,82 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-014",
+  "summary": "Add goal.yaml and align VERSION for governed release lifecycle",
+  "workstream": "governance",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-014/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    ".governance/manifest.json",
+    "goal.yaml",
+    "VERSION"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "90b19dda4c4bd9ca710ad1aaf4d581807891e1e8",
+    "targetBranch": "main",
+    "outcome": "Extend governance ownedPaths to include goal.yaml and VERSION, align VERSION to 0.1.0.dev0, and add canonical goal.yaml (Fixes #16).",
+    "nonGoals": [
+      "Modify src/lifecycle.py runtime"
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Keep all base ownedPaths in .governance/manifest.json, add goal.yaml and VERSION, align VERSION to 0.1.0.dev0, and add goal.yaml.",
+      "components": [
+        {
+          "name": "lifecycle-release-manifest",
+          "paths": [
+            ".governance/manifest.json",
+            "goal.yaml",
+            "VERSION"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "git revert"
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "wellman.python_pack_checker.check_python_pack(Path('.'))"
+        ],
+        "evidence": "Returns [] (PYTHON-DIST-001 and PYTHON-GOAL-001 cleared)."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "./project/governance-check.sh --actor ci --base origin/main --head HEAD"
+        ],
+        "evidence": "GOV-PASS."
+      }
+    ]
+  }
+}

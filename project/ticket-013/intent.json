@@ -1,0 +1,88 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-013",
+  "summary": "Add version introspection flag to lifecycle CLI",
+  "workstream": "application",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-013/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "src/lifecycle.py",
+    "tests/test_cli_version.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [
+    "python"
+  ],
+  "delivery": {
+    "acceptedBaseSha": "86903b562dbb3ed75f2d77a08aef25a604ef4b54",
+    "architecture": {
+      "components": [
+        {
+          "name": "lifecycle-validator",
+          "paths": [
+            "src/lifecycle.py"
+          ]
+        },
+        {
+          "name": "lifecycle-tests",
+          "paths": [
+            "tests/test_cli_version.py"
+          ]
+        }
+      ],
+      "dataChanges": [],
+      "decision": "Add -V/--version flag via importlib.metadata.version('lifecycle-dsl') with 0.1.0.dev0 fallback in src/lifecycle.py while keeping it standalone-copyable and strictly below 500 lines.",
+      "interfaceChanges": [],
+      "responsibilityChanges": false,
+      "rollback": "Revert the ticket-013 branch commit via protected PR delivery.",
+      "status": "accepted",
+      "ui": {
+        "evidence": [],
+        "impact": "none",
+        "states": []
+      }
+    },
+    "budgets": {
+      "maxAffectedComponents": 2,
+      "maxImplementationFiles": 2,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "nonGoals": [
+      "No runtime dependency additions",
+      "No Lifecycle DSL v1 grammar or schema changes"
+    ],
+    "outcome": "lifecycle CLI exposes -V/--version introspection clearing PYTHON-DIST-002 while all modules remain strictly under 500 lines.",
+    "runtimeDependencies": [],
+    "targetBranch": "main",
+    "validation": [
+      {
+        "commands": [
+          "PYTHONPATH=src:. python3 -m pytest -q -p no:cacheprovider"
+        ],
+        "criterion": "AC-01",
+        "evidence": "project/ticket-013/README.md"
+      },
+      {
+        "commands": [
+          "./project/governance-check.sh --base origin/main"
+        ],
+        "criterion": "AC-02",
+        "evidence": "project/ticket-013/README.md"
+      }
+    ]
+  },
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null
+}

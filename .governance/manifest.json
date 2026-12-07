@@ -48,7 +48,9 @@
           ".env.example",
           "project/**",
           ".gitignore",
-          ".subactor/**"
+          ".subactor/**",
+          "goal.yaml",
+          "VERSION"
         ]
       },
       "infrastructure": {

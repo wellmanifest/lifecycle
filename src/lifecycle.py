@@ -12,6 +12,7 @@ import sys
 from collections import deque
 from collections.abc import Iterable
 from dataclasses import dataclass, field
+from importlib import metadata
 from pathlib import Path
 from typing import Any, NamedTuple
 
@@ -467,6 +468,11 @@ def default_catalog_path() -> Path:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="lifecycle", description="Validate Lifecycle DSL v1")
+    try:
+        dist_ver = metadata.version("lifecycle-dsl")
+    except metadata.PackageNotFoundError:
+        dist_ver = "0.1.0.dev0"
+    parser.add_argument("-V", "--version", action="version", version=f"%(prog)s {dist_ver}")
     subcommands = parser.add_subparsers(dest="command", required=True)
     for name, help_text in (("validate", "validate one lifecycle bundle"), ("audit", "audit one lifecycle bundle")):
         sub = subcommands.add_parser(name, help=help_text)
@@ -483,11 +489,9 @@ def main(argv: list[str] | None = None) -> int:
         report = validate_path(args.path, catalog)
         print(json.dumps(report.as_dict(), indent=2, sort_keys=True, allow_nan=False) if args.format == "json" else render_text(report))
         return 0 if report.valid else 1
-    except CatalogError as error:
-        print(str(error), file=sys.stderr)
-        return 2
     except Exception as error:  # noqa: BLE001 - fail closed at the CLI trust boundary
-        print(f"lifecycle internal error: {type(error).__name__}: {error}", file=sys.stderr)
+        msg = str(error) if isinstance(error, CatalogError) else f"lifecycle internal error: {type(error).__name__}: {error}"
+        print(msg, file=sys.stderr)
         return 2
 
 

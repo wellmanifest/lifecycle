@@ -1,0 +1,75 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-016",
+  "summary": "Verify bijection between lifecycle profile and JSON blueprint (l-01)",
+  "workstream": "application",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P0",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-016/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "src/lifecycle_bijection.py",
+    "tests/test_lifecycle_bijection.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "213c73dd7b57d1524b50809f50d352a05f6f8cb9",
+    "targetBranch": "main",
+    "outcome": "Add src/lifecycle_bijection.py and tests/test_lifecycle_bijection.py proving exact bijection between Lifecycle DSL profiles and JSON blueprints across start, terminals, graph, and rejection matrix.",
+    "nonGoals": [
+      "Do not modify src/lifecycle.py (499 lines) or existing lifecycle profiles.",
+      "Do not touch foreign project/ticket-015/."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Keep the bijection validator in a standalone dependency-free module reusing lifecycle.read_regular_bytes, embedded_catalog, and validate_text.",
+      "components": [
+        {
+          "name": "lifecycle-bijection",
+          "paths": [
+            "src/lifecycle_bijection.py",
+            "tests/test_lifecycle_bijection.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-04",
+        "commands": [
+          "PYTHONPATH=src python3 -m unittest discover -s tests -v",
+          "./project/governance-check.sh --actor agent"
+        ],
+        "evidence": "project/ticket-016/README.md"
+      }
+    ]
+  }
+}

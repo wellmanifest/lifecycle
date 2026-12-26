@@ -1,0 +1,27 @@
+name: governance
+
+on:
+  push:
+  pull_request:
+  pull_request_review:
+    types: [submitted, dismissed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  governance:
+    if: >-
+      (github.event_name == 'push' &&
+      github.ref_name == github.event.repository.default_branch) ||
+      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'pull_request_review'
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: wellmanifest/new-project/.github/workflows/governance.yml@33d67ac97fd9bd9c8bf6a9a0acaebf119d30e818
+    with:
+      standard-ref: 33d67ac97fd9bd9c8bf6a9a0acaebf119d30e818
+      trusted-validator-apps: 'ifuri-validator-agent[bot]'

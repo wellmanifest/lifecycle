@@ -12,20 +12,6 @@ permissions:
   pull-requests: read
 
 jobs:
-  governance:
-    if: >-
-      (github.event_name == 'push' &&
-      github.ref_name == github.event.repository.default_branch) ||
-      github.event_name == 'workflow_dispatch' ||
-      github.event_name == 'pull_request_review'
-    permissions:
-      contents: read
-      pull-requests: read
-    uses: wellmanifest/new-project/.github/workflows/governance.yml@b6ba9c21a65a6a5648ecf904b64c3b75295e136f
-    with:
-      standard-ref: b6ba9c21a65a6a5648ecf904b64c3b75295e136f
-      trusted-validator-apps: 'ifuri-validator-agent[bot]'
-
   test:
     runs-on: ubuntu-latest
     steps:

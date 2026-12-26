@@ -7,7 +7,6 @@
     "governance / governance / enforce"
   ],
   "requiredCheckNames": [
-    "governance",
     "test",
     "windows-governance"
   ],

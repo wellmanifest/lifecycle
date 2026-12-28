@@ -19,8 +19,8 @@ py-modules = ["lifecycle", "lifecycle_audit", "lifecycle_catalog"]
 package-dir = {"" = "src"}
 
 [tool.wellmanifest]
-standard = "0.20.185"
-revision = "33d67ac97fd9bd9c8bf6a9a0acaebf119d30e818"
+standard = "0.20.186"
+revision = "d27c2562dc9f0d4caa8c0ce77be9db98658e29ac"
 gate = "project/governance-check.sh"
 
 [tool.pytest.ini_options]

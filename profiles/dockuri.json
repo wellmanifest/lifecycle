@@ -87,13 +87,13 @@
       }
     },
     {
-      "id": "audit_compaction",
-      "name": "audit_compaction",
+      "id": "audit_lifecycle_compaction",
+      "name": "audit_lifecycle_compaction",
       "uri": "proc://wellmanifest-lifecycle/audit/compaction/v1",
-      "desc": "Audit compaction opportunities in Lifecycle DSL source text read-only.",
+      "desc": "Audit compaction opportunities in Lifecycle DSL source text read-only (distinct Lifecycle contract; non-equivalent to wellmanifest-policy-dsl:audit_policy_dsl_compaction).",
       "effects": ["pure"],
       "runtimeRef": "src/lifecycle.py:audit_compaction",
-      "tags": ["lifecycle", "audit"],
+      "tags": ["lifecycle", "audit", "canonical-provider-lifecycle"],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,

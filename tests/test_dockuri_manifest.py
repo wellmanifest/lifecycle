@@ -70,6 +70,15 @@ class LifecycleDockuriManifestTests(unittest.TestCase):
             self.assertEqual(op["inputSchema"]["type"], "object")
             self.assertIs(op["inputSchema"]["additionalProperties"], False)
 
+        by_id = {op["id"]: op for op in ops}
+        self.assertNotIn("audit_compaction", ids)
+        self.assertIn("audit_lifecycle_compaction", ids)
+        audit_op = by_id["audit_lifecycle_compaction"]
+        self.assertEqual(audit_op["name"], "audit_lifecycle_compaction")
+        self.assertEqual(audit_op["uri"], "proc://wellmanifest-lifecycle/audit/compaction/v1")
+        self.assertEqual(audit_op["runtimeRef"], "src/lifecycle.py:audit_compaction")
+        self.assertIn("canonical-provider-lifecycle", audit_op["tags"])
+
     def test_all_seven_runtime_refs_resolve_match_signatures_and_invoke(self) -> None:
         if str(SRC_DIR) not in sys.path:
             sys.path.insert(0, str(SRC_DIR))
@@ -105,7 +114,7 @@ class LifecycleDockuriManifestTests(unittest.TestCase):
         rep_path = resolved["validate_path"](ref_path, catalog=cat)
         self.assertTrue(rep_path.valid)
 
-        audit_text = resolved["audit_compaction"](ref_text, source="reference.lifecycle", catalog=cat)
+        audit_text = resolved["audit_lifecycle_compaction"](ref_text, source="reference.lifecycle", catalog=cat)
         self.assertTrue(audit_text["valid"])
 
         audit_file = resolved["audit_path"](ref_path, catalog=cat)

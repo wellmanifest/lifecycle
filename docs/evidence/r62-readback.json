@@ -1,0 +1,29 @@
+{
+  "schema": "wellmanifest.urg/criterion-evidence-record/v1alpha1",
+  "task_ref": "wellmanifest/lifecycle/l-01",
+  "repository": "wellmanifest/lifecycle",
+  "pr_number": 18,
+  "pr_url": "https://github.com/wellmanifest/lifecycle/pull/18",
+  "head_sha": "c4983932e2de09b1ccd1d0e7d959f6a058767013",
+  "merge_commit": "faf553322954bed3bef4a09d0043d86d5aea974a",
+  "review_id": "PRR_kwDOT1kjL88AAAABg-LvIQ",
+  "fixture_files": {
+    "src/lifecycle_bijection.py": "c627efef6546ce7880bbf2d5c4dd7b7f66099b1ca275f7ceb654087cd18c16b9",
+    "tests/test_lifecycle_bijection.py": "11c73b98ad3feeaa356d9e508466efa835cc391aad9497697fb0de21343ee45c"
+  },
+  "evidence_records": [
+    {
+      "criterion_id": "wellmanifest/lifecycle/l-01#primary:8a08c738642d97b1",
+      "criterion_version": 1,
+      "criterion_sha256": "8a08c738642d97b1fab056a4a3311d65683fbaca1eadb975ac544db09771f7d0",
+      "inventory": "development/walidacja/r618/criterion-inventory.json",
+      "source": "github.com/wellmanifest/lifecycle/pull/18@faf553322954bed3bef4a09d0043d86d5aea974a",
+      "observed_at": "2026-12-25T12:36:34Z",
+      "actor": "tom-sapletta-com",
+      "verifier_actor": "app/ifuri-validator-agent",
+      "authority": false,
+      "acceptance_granted": false,
+      "production_gate": "HOLD"
+    }
+  ]
+}

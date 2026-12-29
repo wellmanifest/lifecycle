@@ -20,7 +20,21 @@
         "properties": {}
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "minProperties": 1,
+        "additionalProperties": false,
+        "patternProperties": {
+          "^LFC-[A-Z]+-[0-9]{3}$": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["code", "severity", "message"],
+            "properties": {
+              "code": {"type": "string", "pattern": "^LFC-[A-Z]+-[0-9]{3}$"},
+              "severity": {"type": "string", "enum": ["INFO", "WARNING", "ERROR", "CRITICAL"]},
+              "message": {"type": "string", "minLength": 1}
+            }
+          }
+        }
       }
     },
     {
@@ -40,7 +54,21 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "minProperties": 1,
+        "additionalProperties": false,
+        "patternProperties": {
+          "^LFC-[A-Z]+-[0-9]{3}$": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["code", "severity", "message"],
+            "properties": {
+              "code": {"type": "string", "pattern": "^LFC-[A-Z]+-[0-9]{3}$"},
+              "severity": {"type": "string", "enum": ["INFO", "WARNING", "ERROR", "CRITICAL"]},
+              "message": {"type": "string", "minLength": 1}
+            }
+          }
+        }
       }
     },
     {
@@ -62,7 +90,63 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["schema", "status", "source", "lifecycle_count", "lifecycles", "diagnostics"],
+        "properties": {
+          "schema": {"const": "lifecycle.validation/v1"},
+          "status": {"type": "string", "enum": ["valid", "invalid"]},
+          "source": {"type": "string", "minLength": 1},
+          "lifecycle_count": {"type": "integer", "minimum": 0},
+          "lifecycles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "version",
+                "initial_state",
+                "terminal_states",
+                "state_count",
+                "event_count",
+                "evidence_count",
+                "transition_count",
+                "reject_count",
+                "error_count"
+              ],
+              "properties": {
+                "name": {"type": "string", "minLength": 1},
+                "version": {"type": "integer", "minimum": 1},
+                "initial_state": {"type": ["string", "null"]},
+                "terminal_states": {"type": "array", "items": {"type": "string"}},
+                "state_count": {"type": "integer", "minimum": 0},
+                "event_count": {"type": "integer", "minimum": 0},
+                "evidence_count": {"type": "integer", "minimum": 0},
+                "transition_count": {"type": "integer", "minimum": 0},
+                "reject_count": {"type": "integer", "minimum": 0},
+                "error_count": {"type": "integer", "minimum": 0}
+              }
+            }
+          },
+          "diagnostics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["code", "severity", "message", "path", "line", "document", "detail"],
+              "properties": {
+                "code": {"type": "string", "minLength": 1},
+                "severity": {"type": "string", "enum": ["INFO", "WARNING", "ERROR", "CRITICAL"]},
+                "message": {"type": "string"},
+                "path": {"type": "string"},
+                "line": {"type": "integer", "minimum": 0},
+                "document": {"type": ["string", "null"]},
+                "detail": {"type": "string"}
+              }
+            }
+          }
+        }
       }
     },
     {
@@ -83,7 +167,63 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["schema", "status", "source", "lifecycle_count", "lifecycles", "diagnostics"],
+        "properties": {
+          "schema": {"const": "lifecycle.validation/v1"},
+          "status": {"type": "string", "enum": ["valid", "invalid"]},
+          "source": {"type": "string", "minLength": 1},
+          "lifecycle_count": {"type": "integer", "minimum": 0},
+          "lifecycles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "version",
+                "initial_state",
+                "terminal_states",
+                "state_count",
+                "event_count",
+                "evidence_count",
+                "transition_count",
+                "reject_count",
+                "error_count"
+              ],
+              "properties": {
+                "name": {"type": "string", "minLength": 1},
+                "version": {"type": "integer", "minimum": 1},
+                "initial_state": {"type": ["string", "null"]},
+                "terminal_states": {"type": "array", "items": {"type": "string"}},
+                "state_count": {"type": "integer", "minimum": 0},
+                "event_count": {"type": "integer", "minimum": 0},
+                "evidence_count": {"type": "integer", "minimum": 0},
+                "transition_count": {"type": "integer", "minimum": 0},
+                "reject_count": {"type": "integer", "minimum": 0},
+                "error_count": {"type": "integer", "minimum": 0}
+              }
+            }
+          },
+          "diagnostics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["code", "severity", "message", "path", "line", "document", "detail"],
+              "properties": {
+                "code": {"type": "string", "minLength": 1},
+                "severity": {"type": "string", "enum": ["INFO", "WARNING", "ERROR", "CRITICAL"]},
+                "message": {"type": "string"},
+                "path": {"type": "string"},
+                "line": {"type": "integer", "minimum": 0},
+                "document": {"type": ["string", "null"]},
+                "detail": {"type": "string"}
+              }
+            }
+          }
+        }
       }
     },
     {
@@ -105,7 +245,64 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "source",
+          "valid",
+          "lifecycle_count",
+          "finding_count",
+          "estimated_lines_saved",
+          "lifecycles",
+          "findings",
+          "diagnostics"
+        ],
+        "properties": {
+          "schema": {"const": "lifecycle.compaction-audit/v1"},
+          "source": {"type": "string", "minLength": 1},
+          "valid": {"type": "boolean"},
+          "lifecycle_count": {"type": "integer", "minimum": 0},
+          "finding_count": {"type": "integer", "minimum": 0},
+          "estimated_lines_saved": {"type": "integer", "minimum": 0},
+          "lifecycles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "state_count",
+                "event_count",
+                "evidence_count",
+                "transition_count",
+                "reject_count",
+                "batch_states",
+                "batch_events",
+                "batch_evidence",
+                "state_set_transitions",
+                "state_set_rejects",
+                "finding_count"
+              ],
+              "properties": {
+                "name": {"type": "string", "minLength": 1},
+                "state_count": {"type": "integer", "minimum": 0},
+                "event_count": {"type": "integer", "minimum": 0},
+                "evidence_count": {"type": "integer", "minimum": 0},
+                "transition_count": {"type": "integer", "minimum": 0},
+                "reject_count": {"type": "integer", "minimum": 0},
+                "batch_states": {"type": "integer", "minimum": 0},
+                "batch_events": {"type": "integer", "minimum": 0},
+                "batch_evidence": {"type": "integer", "minimum": 0},
+                "state_set_transitions": {"type": "integer", "minimum": 0},
+                "state_set_rejects": {"type": "integer", "minimum": 0},
+                "finding_count": {"type": "integer", "minimum": 0}
+              }
+            }
+          },
+          "findings": {"type": "array", "items": {"type": "object"}},
+          "diagnostics": {"type": "array", "items": {"type": "object"}}
+        }
       }
     },
     {
@@ -126,7 +323,64 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "source",
+          "valid",
+          "lifecycle_count",
+          "finding_count",
+          "estimated_lines_saved",
+          "lifecycles",
+          "findings",
+          "diagnostics"
+        ],
+        "properties": {
+          "schema": {"const": "lifecycle.compaction-audit/v1"},
+          "source": {"type": "string", "minLength": 1},
+          "valid": {"type": "boolean"},
+          "lifecycle_count": {"type": "integer", "minimum": 0},
+          "finding_count": {"type": "integer", "minimum": 0},
+          "estimated_lines_saved": {"type": "integer", "minimum": 0},
+          "lifecycles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "state_count",
+                "event_count",
+                "evidence_count",
+                "transition_count",
+                "reject_count",
+                "batch_states",
+                "batch_events",
+                "batch_evidence",
+                "state_set_transitions",
+                "state_set_rejects",
+                "finding_count"
+              ],
+              "properties": {
+                "name": {"type": "string", "minLength": 1},
+                "state_count": {"type": "integer", "minimum": 0},
+                "event_count": {"type": "integer", "minimum": 0},
+                "evidence_count": {"type": "integer", "minimum": 0},
+                "transition_count": {"type": "integer", "minimum": 0},
+                "reject_count": {"type": "integer", "minimum": 0},
+                "batch_states": {"type": "integer", "minimum": 0},
+                "batch_events": {"type": "integer", "minimum": 0},
+                "batch_evidence": {"type": "integer", "minimum": 0},
+                "state_set_transitions": {"type": "integer", "minimum": 0},
+                "state_set_rejects": {"type": "integer", "minimum": 0},
+                "finding_count": {"type": "integer", "minimum": 0}
+              }
+            }
+          },
+          "findings": {"type": "array", "items": {"type": "object"}},
+          "diagnostics": {"type": "array", "items": {"type": "object"}}
+        }
       }
     },
     {
@@ -147,7 +401,79 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "ok",
+          "lifecycle",
+          "blueprintId",
+          "initialMatch",
+          "terminalMatch",
+          "stateDiff",
+          "eventDiff",
+          "transitionDiff",
+          "rejectionMatrixDiff",
+          "findings"
+        ],
+        "properties": {
+          "schema": {"const": "lifecycle.blueprint-bijection/v1"},
+          "ok": {"type": "boolean"},
+          "lifecycle": {"type": "string", "minLength": 1},
+          "blueprintId": {"type": "string", "minLength": 1},
+          "initialMatch": {"type": "boolean"},
+          "terminalMatch": {"type": "boolean"},
+          "stateDiff": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["missingInBlueprint", "extraInBlueprint"],
+            "properties": {
+              "missingInBlueprint": {"type": "array", "items": {"type": "string"}},
+              "extraInBlueprint": {"type": "array", "items": {"type": "string"}}
+            }
+          },
+          "eventDiff": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["missingInBlueprint", "extraInBlueprint"],
+            "properties": {
+              "missingInBlueprint": {"type": "array", "items": {"type": "string"}},
+              "extraInBlueprint": {"type": "array", "items": {"type": "string"}}
+            }
+          },
+          "transitionDiff": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["missingInBlueprint", "extraInBlueprint", "targetMismatches"],
+            "properties": {
+              "missingInBlueprint": {"type": "array", "items": {"type": "string"}},
+              "extraInBlueprint": {"type": "array", "items": {"type": "string"}},
+              "targetMismatches": {"type": "array", "items": {"type": "string"}}
+            }
+          },
+          "rejectionMatrixDiff": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["missingInBlueprint", "extraInBlueprint", "dslExplicitRejectsAllowed"],
+            "properties": {
+              "missingInBlueprint": {"type": "array", "items": {"type": "string"}},
+              "extraInBlueprint": {"type": "array", "items": {"type": "string"}},
+              "dslExplicitRejectsAllowed": {"type": "array", "items": {"type": "string"}}
+            }
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["code", "detail"],
+              "properties": {
+                "code": {"type": "string", "pattern": "^LFC-BIJ-[0-9]{3}$"},
+                "detail": {"type": "string", "minLength": 1}
+              }
+            }
+          }
+        }
       }
     }
   ]

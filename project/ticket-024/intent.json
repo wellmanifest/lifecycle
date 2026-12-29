@@ -1,0 +1,89 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-024",
+  "summary": "Close all seven DockURI v1 outputSchema contracts and add live Draft 2020-12 tests",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-024/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "profiles/dockuri.json",
+    "tests/test_dockuri_manifest.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "b043d1281a8f4281d40d090149fc2e24efc23b48",
+    "targetBranch": "main",
+    "outcome": "Close all 7 outputSchema contracts in profiles/dockuri.json with additionalProperties=false, exact required fields, patterns, and const bounds, and verify all 7 live outputs with Draft 2020-12 conformance and negative rejection tests.",
+    "nonGoals": [
+      "Modifying existing src/ lifecycle validator, audit, catalog, or bijection modules.",
+      "Granting execution, auto-import, approval, or publication authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 25,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Tighten all 7 outputSchema objects in profiles/dockuri.json to closed Draft 2020-12 schemas without modifying runtime code or execution authority, and add live validation + negative rejection tests in tests/test_dockuri_manifest.py.",
+      "components": [
+        {
+          "name": "lifecycle-dockuri-catalog",
+          "paths": [
+            "profiles/dockuri.json",
+            "tests/test_dockuri_manifest.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 -m json.tool profiles/dockuri.json >/dev/null"
+        ],
+        "evidence": "profiles/dockuri.json parses cleanly as strict JSON."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "ruff check tests/test_dockuri_manifest.py",
+          "PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -v"
+        ],
+        "evidence": "All tests pass with zero skips and 7/7 closed Draft 2020-12 live invocations."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "Governance gate reports GOV-PASS with 0 errors and 0 warnings."
+      }
+    ]
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "wellmanifest-lifecycle",
+  "repository": "https://github.com/wellmanifest/lifecycle",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "embedded_catalog",
+      "name": "embedded_catalog",
+      "uri": "proc://wellmanifest-lifecycle/catalog/embedded/v1",
+      "desc": "Return the embedded wellmanifest/lifecycle error/diagnostic catalog read-only.",
+      "effects": ["pure"],
+      "runtimeRef": "src/lifecycle.py:embedded_catalog",
+      "tags": ["lifecycle", "catalog"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "load_catalog",
+      "name": "load_catalog",
+      "uri": "proc://wellmanifest-lifecycle/catalog/load/v1",
+      "desc": "Load a wellmanifest/lifecycle catalog JSON file read-only from disk.",
+      "effects": ["read"],
+      "runtimeRef": "src/lifecycle.py:load_catalog",
+      "tags": ["lifecycle", "catalog", "read"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path"],
+        "properties": {
+          "path": {"type": "string"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "validate_text",
+      "name": "validate_text",
+      "uri": "proc://wellmanifest-lifecycle/validate/text/v1",
+      "desc": "Validate Lifecycle DSL source text against a diagnostic catalog without mutating state.",
+      "effects": ["pure"],
+      "runtimeRef": "src/lifecycle.py:validate_text",
+      "tags": ["lifecycle", "validate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text", "source", "catalog"],
+        "properties": {
+          "text": {"type": "string"},
+          "source": {"type": "string"},
+          "catalog": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "validate_path",
+      "name": "validate_path",
+      "uri": "proc://wellmanifest-lifecycle/validate/path/v1",
+      "desc": "Validate a Lifecycle DSL file read-only against a diagnostic catalog.",
+      "effects": ["read"],
+      "runtimeRef": "src/lifecycle.py:validate_path",
+      "tags": ["lifecycle", "validate", "read"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "catalog"],
+        "properties": {
+          "path": {"type": "string"},
+          "catalog": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "audit_compaction",
+      "name": "audit_compaction",
+      "uri": "proc://wellmanifest-lifecycle/audit/compaction/v1",
+      "desc": "Audit compaction opportunities in Lifecycle DSL source text read-only.",
+      "effects": ["pure"],
+      "runtimeRef": "src/lifecycle.py:audit_compaction",
+      "tags": ["lifecycle", "audit"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text"],
+        "properties": {
+          "text": {"type": "string"},
+          "source": {"type": "string"},
+          "catalog": {"type": ["object", "null"]}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "audit_path",
+      "name": "audit_path",
+      "uri": "proc://wellmanifest-lifecycle/audit/path/v1",
+      "desc": "Audit compaction opportunities in a Lifecycle DSL file read-only.",
+      "effects": ["read"],
+      "runtimeRef": "src/lifecycle.py:audit_path",
+      "tags": ["lifecycle", "audit", "read"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path"],
+        "properties": {
+          "path": {"type": "string"},
+          "catalog": {"type": ["object", "null"]}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "check_bijection",
+      "name": "check_bijection",
+      "uri": "proc://wellmanifest-lifecycle/bijection/check/v1",
+      "desc": "Check stage/transition bijection between a Lifecycle DSL model and a JSON blueprint.",
+      "effects": ["pure"],
+      "runtimeRef": "src/lifecycle_bijection.py:check_bijection",
+      "tags": ["lifecycle", "bijection"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["model", "blueprint"],
+        "properties": {
+          "model": {"type": "object"},
+          "blueprint": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    }
+  ]
+}

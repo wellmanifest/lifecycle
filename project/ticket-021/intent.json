@@ -1,0 +1,89 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-021",
+  "summary": "Add read-only DockURI catalog manifest and synthetic invocation tests for wellmanifest/lifecycle",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-021/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "profiles/dockuri.json",
+    "tests/test_dockuri_manifest.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "deb82370ef49a775284a9a185eb4073ba9aa362b",
+    "targetBranch": "main",
+    "outcome": "Read-only DockURI catalog manifest profiles/dockuri.json declaring 7 pure/read-only wellmanifest/lifecycle operations and zero-skip tests/test_dockuri_manifest.py verifying structure and 7/7 live read-only invocations.",
+    "nonGoals": [
+      "Catalog declaration and read-only tests only; no execution authority or auto-import.",
+      "Do not modify existing lifecycle validator, audit, catalog, or bijection source files."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 25,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Add profiles/dockuri.json and tests/test_dockuri_manifest.py without modifying existing modules.",
+      "components": [
+        {
+          "name": "lifecycle-dockuri-catalog",
+          "paths": [
+            "profiles/dockuri.json",
+            "tests/test_dockuri_manifest.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 -m json.tool profiles/dockuri.json >/dev/null"
+        ],
+        "evidence": "profiles/dockuri.json parses cleanly as strict JSON."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "ruff check tests/test_dockuri_manifest.py",
+          "PYTHONPATH=src python3 -B -m unittest discover -s tests -v"
+        ],
+        "evidence": "All tests pass with zero skips and 7/7 live invocations."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "Governance gate reports GOV-PASS."
+      }
+    ]
+  }
+}

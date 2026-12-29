@@ -1,0 +1,92 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-022",
+  "summary": "Disambiguate Lifecycle compaction audit DockURI ID",
+  "workstream": "application",
+  "classification": {
+    "kind": "BUG",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-022/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "profiles/dockuri.json",
+    "tests/test_dockuri_manifest.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "e9b9c80245ecac468057720576de3286cd5c5595",
+    "targetBranch": "main",
+    "outcome": "Rename Lifecycle DockURI catalog operation audit_compaction to audit_lifecycle_compaction while preserving URI proc://wellmanifest-lifecycle/audit/compaction/v1, runtimeRef, and zero-authority posture.",
+    "nonGoals": [
+      "Renaming Python function audit_compaction in src/lifecycle.py.",
+      "Modifying other operations, schemas, or governance files.",
+      "Granting execution authority or auto-import."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Update profiles/dockuri.json and tests/test_dockuri_manifest.py to disambiguate the bare DockURI ID without changing runtime Python APIs.",
+      "components": [
+        {
+          "name": "lifecycle-dockuri-catalog",
+          "paths": [
+            "profiles/dockuri.json",
+            "tests/test_dockuri_manifest.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Rename DockURI operation ID/name audit_compaction to audit_lifecycle_compaction in profiles/dockuri.json."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 -m json.tool profiles/dockuri.json >/dev/null"
+        ],
+        "evidence": "profiles/dockuri.json parses cleanly as strict JSON."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ruff check tests/test_dockuri_manifest.py",
+          "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -m unittest discover -s tests -v"
+        ],
+        "evidence": "All tests pass with zero skips and 7/7 live invocations."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "Governance gate reports GOV-PASS."
+      }
+    ]
+  }
+}
